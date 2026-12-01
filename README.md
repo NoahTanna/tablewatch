@@ -9,7 +9,7 @@ A live screen on an iPad at the host stand, driven by the dining-room camera. Tw
 | Just seated / Eating / Plates gone | Meal stage, with minutes since they sat (ring around the table on the map) | Silent |
 | Dashed outline, Guests left | Guests are gone, dishes still there (turns red after 3 min) | Silent |
 | Green, Free | Ready to seat. After a turn it shows how long it's been empty | Silent |
-| *check?* chip | Plates gone for 10 min, guests still sitting: maybe waiting for the check (a hint; the camera is weakest here) | Silent |
+| *check?* chip | **Off by default.** If turned on: plates gone for a while, guests still sitting, maybe waiting for the check. On real footage it fired on tables still eating (arms hid the plates), so leave it off until it proves itself on your own camera | Silent |
 | *long stay* chip | Seated much longer than tonight's typical party (90 min until there's enough data) | Silent |
 
 A third tab, **Reports**, covers the end of the night and the week. All of it is worked out from table times only, with no per-server numbers:
@@ -51,7 +51,7 @@ Settings (environment variables, in minutes; on the mini PC, put them in `deploy
 | `CLEAR_AFTER_MIN` | 3 | guests gone, dishes left: turns red after this |
 | `NOT_SERVED_MIN` | 10 | seated, nothing arrived or removed: turns orange after this |
 | `PLATES_GONE_MIN` | 3 | plates gone this long before the tile says PLATES GONE |
-| `CHECK_HINT_MIN` | 10 | plates gone this long before the *check?* chip |
+| `CHECK_HINT_MIN` | 0 (off) | set above 0 (e.g. 10) to turn on the *check?* chip after plates are gone this long |
 | `LONG_STAY_MIN` | 90 | *long stay* threshold until 5 parties have finished tonight (then 1.5× the median stay) |
 | `MIN_VISIT_MIN` | 2 | shorter "visits" (staff at the table) are left out of tonight's averages |
 

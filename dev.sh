@@ -14,7 +14,6 @@ PORT="${PORT:-8000}"
 if [ "${1:-}" = "demo" ]; then
   export CLEAR_AFTER_MIN="${CLEAR_AFTER_MIN:-0.5}"   # demo: everything happens in seconds
   export NOT_SERVED_MIN="${NOT_SERVED_MIN:-1}"
-  export CHECK_HINT_MIN="${CHECK_HINT_MIN:-0.5}"
   export LONG_STAY_MIN="${LONG_STAY_MIN:-2.5}"
   export MIN_VISIT_MIN="${MIN_VISIT_MIN:-0.3}"
   export PLATES_GONE_MIN="${PLATES_GONE_MIN:-0.1}"

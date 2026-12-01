@@ -44,7 +44,7 @@ def create_app(db_path=None, floor_path=None, clear_after_min=None, clock=time.t
         clear_after_min = _minutes("CLEAR_AFTER_MIN", "3", settings)
     clear_after = clear_after_min * 60
     not_served_after = _minutes("NOT_SERVED_MIN", "10", settings) * 60
-    check_hint_after = _minutes("CHECK_HINT_MIN", "10", settings) * 60
+    check_hint_after = _minutes("CHECK_HINT_MIN", "0", settings) * 60  # 0 = off (unreliable on real footage)
     long_stay_default = _minutes("LONG_STAY_MIN", "90", settings) * 60
     plates_gone_after = _minutes("PLATES_GONE_MIN", "3", settings) * 60
     min_visit = _minutes("MIN_VISIT_MIN", "2", settings) * 60  # shorter: staff at the table, not guests

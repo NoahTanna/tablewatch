@@ -7,7 +7,7 @@
   // Reports: the real report code run on made-up history at build time (tools/build_demo.py).
   // Night k = k nights before "tonight". Dates are moved to line up with today.
   const REPORTS = /*REPORTS_JSON*/ null;
-  const CFG = { clearAfter: 20, notServed: 30, platesGone: 5, checkHint: 20, longStay: 100, minVisit: 15 };
+  const CFG = { clearAfter: 20, notServed: 30, platesGone: 5, checkHint: 0, longStay: 100, minVisit: 15 };
   const SERVED_DELTA = 2, SET = 3;
   const now = () => Date.now() / 1000;
   const visits = [];
@@ -50,7 +50,7 @@
     else if (t.state === "OCCUPIED" && t.unattended_since != null) stage = "LEFT";
     else if (t.state === "OCCUPIED") {
       if (t.served_at == null) { stage = "SEATED"; if (n - t.seated_at >= CFG.notServed) alert = "not_served"; }
-      else if (t.plates_gone_since != null && n - t.plates_gone_since >= CFG.platesGone) { stage = "FINISHING"; if (n - t.plates_gone_since >= CFG.checkHint) hints.push("check"); }
+      else if (t.plates_gone_since != null && n - t.plates_gone_since >= CFG.platesGone) { stage = "FINISHING"; if (CFG.checkHint && n - t.plates_gone_since >= CFG.checkHint) hints.push("check"); }
       else stage = "SERVED";
       if (n - t.seated_at >= longStayAfter()) hints.push("long_stay");
     }

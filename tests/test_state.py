@@ -128,6 +128,14 @@ def test_check_hint_is_quiet_and_delayed():
     assert view(t, 1800, CFG)["stage"] == "SERVED"
 
 
+def test_check_hint_off_by_default():
+    t = observe(seat(count=3), True, True, 60, N, dish_count=8)
+    t = observe(t, True, True, 1000, N, dish_count=3)
+    for off in ({**CFG, "check_hint_after": 0}, {k: v for k, v in CFG.items() if k != "check_hint_after"}):
+        v = view(t, 5000, off)
+        assert v["stage"] == "FINISHING" and "check" not in v["hints"]
+
+
 def test_long_stay_hint():
     t = observe(seat(), True, True, 60, N, dish_count=6)
     assert "long_stay" not in view(t, 5399, CFG)["hints"]

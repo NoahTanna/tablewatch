@@ -129,7 +129,8 @@ def finished_visit(old, new):
 def view(t, now, cfg):
     """What the dashboard shows for one table: stage, quiet hints and loud alerts.
 
-    cfg: not_served_after, check_hint_after, long_stay_after, plates_gone_after (seconds)."""
+    cfg: not_served_after, check_hint_after, long_stay_after, plates_gone_after (seconds).
+    check_hint_after 0 or missing turns the "check?" hint off."""
     stage, alert, hints = "FREE", None, []
     if t["state"] == NEEDS_CLEARING:
         stage, alert = "CLEAR", "clear"
@@ -142,7 +143,7 @@ def view(t, now, cfg):
                 alert = "not_served"
         elif t["plates_gone_since"] is not None and now - t["plates_gone_since"] >= cfg.get("plates_gone_after", PLATES_GONE_SHOW_AFTER):
             stage = "FINISHING"  # shown only once it has lasted: the count is noisy
-            if now - t["plates_gone_since"] >= cfg["check_hint_after"]:
+            if cfg.get("check_hint_after") and now - t["plates_gone_since"] >= cfg["check_hint_after"]:
                 hints.append("check")
         else:
             stage = "SERVED"
